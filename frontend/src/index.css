@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-text-primary font-sans antialiased transition-colors duration-300;
+  }
+  
+  /* Mode sombre sur le body */
+  html.dark body {
+    @apply bg-background-dark text-text-primary-dark;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-2.5 rounded-lg font-medium 
+           hover:bg-primary-hover transition-all duration-200 
+           shadow-lg shadow-primary/30 active:scale-95 flex items-center justify-center gap-2;
+  }
+  
+  .btn-secondary {
+    @apply bg-white text-text-primary border border-gray-200 px-6 py-2.5 
+           rounded-lg font-medium hover:bg-gray-50 transition-all duration-200
+           flex items-center justify-center gap-2;
+  }
+  
+  /* Mode sombre pour les boutons secondaires */
+  html.dark .btn-secondary {
+    @apply bg-surface-dark text-text-primary-dark border-gray-700 hover:bg-gray-800;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 p-6 transition-colors duration-300;
+  }
+  
+  html.dark .card {
+    @apply bg-surface-dark border-gray-700 text-text-primary-dark;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 rounded-lg border border-gray-200 
+           focus:border-primary focus:ring-2 focus:ring-primary/20 
+           outline-none transition-all duration-200 bg-white;
+  }
+  
+  html.dark .input-field {
+    @apply bg-surface-dark border-gray-700 text-text-primary-dark focus:border-primary;
+  }
+  
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-text-secondary 
+           hover:bg-primary/5 hover:text-primary transition-all duration-200;
+  }
+  
+  html.dark .sidebar-link {
+    @apply text-text-secondary-dark hover:text-primary hover:bg-primary/10;
+  }
+  
+  .sidebar-link.active {
+    @apply bg-primary/10 text-primary font-medium;
+  }
+  
+  html.dark .sidebar-link.active {
+    @apply bg-primary/20 text-primary;
+  }
+}
